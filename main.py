@@ -2,6 +2,11 @@ from auth.odoo_connection import OdooConnection
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
 
+
+
+class ReferenceRequest(BaseModel):
+    ref: str
+
 app = FastAPI()
 
 odoo_conn = OdooConnection()
@@ -21,9 +26,8 @@ else:
 
 """
 @app.post("/check_reference")
-async def check_reference(request: Request):
-    data = await request.json()
-    ref = data.get("ref")
+async def check_reference(body: ReferenceRequest):
+    ref = body.ref
 
     # ---------------- Commande ----------------
     # ---------------- Commande ----------------
